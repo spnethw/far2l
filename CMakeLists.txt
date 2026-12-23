@@ -593,6 +593,16 @@ else()
         " COMPONENT system)
 endif()
 
+if (NOT DEFINED IMAGEVIEWER OR IMAGEVIEWER)
+    message(STATUS "IMAGEVIEWER plugin enabled")
+    add_subdirectory (plugins/ImageViewer)
+else()
+    message(STATUS "${ColorRed}IMAGEVIEWER plugin disabled due to IMAGEVIEWER=${IMAGEVIEWER}${ColorNormal}")
+    install(CODE "
+        execute_process(COMMAND ${CMAKE_COMMAND} -E rm -f ${CMAKE_INSTALL_PREFIX}/lib/far2l/Plugins/ImageViewer/ImageViewer.far-plug-wide)
+        " COMPONENT system)
+endif()
+
 if (NOT DEFINED EDSORT OR EDSORT)
     message(STATUS "EDSORT plugin enabled")
     add_subdirectory (plugins/edsort)
